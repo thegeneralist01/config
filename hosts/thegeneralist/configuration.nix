@@ -13,6 +13,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./iphone-transfer.nix
     ./site.nix
     ./tailscale-ip.nix
     ./cache
@@ -120,6 +121,14 @@
   services.libinput.enable = true;
   programs.firefox.enable = true;
   programs.zsh.enable = true;
+  # NixOS needs nix-ld to run dynamically linked upstream binaries
+  # (Claude Code ships claude.exe linked against /lib64/ld-linux-x86-64.so.2).
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    stdenv.cc.cc.lib
+    zlib
+    openssl
+  ];
 
   # Set your time zone.
   time.timeZone = "Europe/Berlin";

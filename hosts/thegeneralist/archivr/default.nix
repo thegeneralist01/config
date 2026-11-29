@@ -16,8 +16,30 @@ in
     ];
     environment = {
       ARCHIVR_TWITTER_CREDENTIALS_FILE = "/mnt/usb/archivr/creds.txt";
+      ARCHIVR_CLAUDE_CLI = "/run/current-system/sw/bin/claude";
     };
   };
+
+  # Claude Code credentials for the archivr service user (summarization provider).
+  age.secrets.claudeCredentials = {
+    file = ./claude-credentials.age;
+    owner = "archivr";
+    group = "archivr";
+  };
+
+  # claude binary in the system env so the archivr user can execute it.
+  environment.systemPackages = with pkgs; [
+    claude-code
+  ];
+
+  systemd.services.archivr-server.preStart = lib.mkAfter ''
+    ${pkgs.coreutils}/bin/mkdir -p /var/lib/archivr-server/.claude
+    ${pkgs.coreutils}/bin/cp ${config.age.secrets.claudeCredentials.path} /var/lib/archivr-server/.claude/.credentials.json
+    ${pkgs.coreutils}/bin/chmod 600 /var/lib/archivr-server/.claude/.credentials.json
+    if [ ! -f /var/lib/archivr-server/.claude.json ]; then
+      ${pkgs.coreutils}/bin/printf '{"hasCompletedOnboarding": true}\n' > /var/lib/archivr-server/.claude.json
+    fi
+  '';
 
   # Ensure data directory ownership and mounts
   systemd.services.archivr-data-ownership = {
