@@ -97,17 +97,17 @@ in
   # sees 127.0.0.1 (Loopback) instead of the client's 100.64.0.0/10 Tailscale IP.
   networking.firewall.extraCommands = ''
     iptables -A nixos-fw -s 192.168.2.0/24 -p tcp --dport 32400 -j nixos-fw-accept
-    iptables -t nat -D PREROUTING -i tailscale0 -p tcp --dport 32400 -j REDIRECT --to-ports 32401 2>/dev/null || true
-    iptables -t nat -A PREROUTING -i tailscale0 -p tcp --dport 32400 -j REDIRECT --to-ports 32401
+    iptables -t nat -D PREROUTING -i tailscale0 -p tcp --dport 32400 -j REDIRECT --to-ports 32499 2>/dev/null || true
+    iptables -t nat -A PREROUTING -i tailscale0 -p tcp --dport 32400 -j REDIRECT --to-ports 32499
   '';
   networking.firewall.extraStopCommands = ''
-    iptables -t nat -D PREROUTING -i tailscale0 -p tcp --dport 32400 -j REDIRECT --to-ports 32401 2>/dev/null || true
+    iptables -t nat -D PREROUTING -i tailscale0 -p tcp --dport 32400 -j REDIRECT --to-ports 32499 2>/dev/null || true
   '';
 
   systemd.sockets.plex-tailscale-proxy = {
     description = "Socket for Tailscale Plex loopback proxy";
     wantedBy = [ "sockets.target" ];
-    listenStreams = [ "0.0.0.0:32401" ];
+    listenStreams = [ "0.0.0.0:32499" ];
   };
 
   systemd.services.plex-tailscale-proxy = {
