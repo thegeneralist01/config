@@ -98,10 +98,11 @@ in
   networking.firewall.extraCommands = ''
     iptables -A nixos-fw -s 192.168.2.0/24 -p tcp --dport 32400 -j nixos-fw-accept
     iptables -t nat -D PREROUTING -i tailscale0 -p tcp --dport 32400 -j REDIRECT --to-ports 32499 2>/dev/null || true
-    iptables -t nat -A PREROUTING -i tailscale0 -p tcp --dport 32400 -j REDIRECT --to-ports 32499
+    iptables -t nat -D PREROUTING -i tailscale0 -p tcp --dport 32400 -j DNAT --to-destination 100.108.125.63:32499 2>/dev/null || true
+    iptables -t nat -A PREROUTING -i tailscale0 -p tcp --dport 32400 -j DNAT --to-destination 100.108.125.63:32499
   '';
   networking.firewall.extraStopCommands = ''
-    iptables -t nat -D PREROUTING -i tailscale0 -p tcp --dport 32400 -j REDIRECT --to-ports 32499 2>/dev/null || true
+    iptables -t nat -D PREROUTING -i tailscale0 -p tcp --dport 32400 -j DNAT --to-destination 100.108.125.63:32499 2>/dev/null || true
   '';
 
   systemd.sockets.plex-tailscale-proxy = {
