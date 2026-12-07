@@ -1,6 +1,6 @@
 { pkgs, lib, ... }:
 let
-  subdomains = [ "internal" "archive" "plex" ];
+  subdomains = [ "internal" "archive" "plex" "movies" ];
 
   mainZoneFile = pkgs.writeText "thegeneralist01.zone" ''
     $ORIGIN thegeneralist01.com.

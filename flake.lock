@@ -304,6 +304,24 @@
         "type": "github"
       }
     },
+    "movie-fetcher": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796681494,
+        "narHash": "sha256-/YWcBbkOwQY7u2h/wYu/+HDql4ahSYDlMnPRmXPTlU8=",
+        "rev": "a693461a71fa52594143f5f3a09428a615ea3e52",
+        "type": "tarball",
+        "url": "https://git.thegeneralist01.com/api/v1/repos/thegeneralist01/movie-fetcher/archive/a693461a71fa52594143f5f3a09428a615ea3e52.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://git.thegeneralist01.com/api/v1/repos/thegeneralist01/movie-fetcher/archive/main.tar.gz"
+      }
+    },
     "niri": {
       "inputs": {
         "niri-stable": "niri-stable",
@@ -589,6 +607,7 @@
         "home-manager": "home-manager",
         "homebrew-cask": "homebrew-cask",
         "homebrew-core": "homebrew-core",
+        "movie-fetcher": "movie-fetcher",
         "niri": "niri",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",

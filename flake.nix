@@ -73,6 +73,11 @@
     # No nixpkgs follows: the worker is built from crosspost's own pinned nixpkgs.
     crosspost.url = "git+ssh://git@github.com/thegeneralist01/crosspost?ref=main";
 
+    movie-fetcher = {
+      url = "https://git.thegeneralist01.com/api/v1/repos/thegeneralist01/movie-fetcher/archive/main.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
       inputs.nixpkgs.follows = "nixpkgs";

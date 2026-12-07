@@ -4,6 +4,7 @@
     ./acme
     ./dns.nix
     ./jellyfin
+    ./movie-fetcher
     ./plex
   ];
 
