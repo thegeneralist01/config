@@ -311,11 +311,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796681494,
-        "narHash": "sha256-/YWcBbkOwQY7u2h/wYu/+HDql4ahSYDlMnPRmXPTlU8=",
-        "rev": "a693461a71fa52594143f5f3a09428a615ea3e52",
+        "lastModified": 1796804281,
+        "narHash": "sha256-w2lVZuGD3EAYGp5yyfQ/PI2/0xp9xNZ4NscBtEDmksw=",
+        "rev": "b1e68ee895b12b4658820bdd3289a5a77ec31e16",
         "type": "tarball",
-        "url": "https://git.thegeneralist01.com/api/v1/repos/thegeneralist01/movie-fetcher/archive/a693461a71fa52594143f5f3a09428a615ea3e52.tar.gz"
+        "url": "https://git.thegeneralist01.com/api/v1/repos/thegeneralist01/movie-fetcher/archive/b1e68ee895b12b4658820bdd3289a5a77ec31e16.tar.gz"
       },
       "original": {
         "type": "tarball",
