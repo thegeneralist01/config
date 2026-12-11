@@ -22,3 +22,10 @@ This file provides minimal context for assistants working with this Nix config r
 - Current hosts:
   - `thegeneralist` (NixOS)
   - `thegeneralist-mbp` (Darwin)
+
+### Agent Deploy Guidelines (No Sudo Required for User Services)
+- System-level rebuilds (`nh os switch .` / `./rebuild.nu`) require interactive `sudo` by design and should be left to the user when system units, networking, or OS config change.
+- User services such as `movie-fetcher` (`systemd.user.services.movie-fetcher`) can be rebuilt and restarted **without sudo**:
+  1. Build the local package to `~/.local/state/movie-fetcher/current` (`nix build . -o ~/.local/state/movie-fetcher/current`).
+  2. Run `systemctl --user restart movie-fetcher`.
+  3. Commit/push source and update `flake.lock` here so NixOS stays in sync.
