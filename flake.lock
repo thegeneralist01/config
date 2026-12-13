@@ -51,11 +51,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797171647,
-        "narHash": "sha256-8sT3ZaA+FPbE2uEubiBXNdJwjhTNJFqqn5f0eUVf/tc=",
+        "lastModified": 1797201527,
+        "narHash": "sha256-66rxi3MkoDffoKPMff9FWcbsktAB0//TJxDrXhI0jDw=",
         "owner": "thegeneralist01",
         "repo": "archivr",
-        "rev": "d69716628a437509aa4ed9cee397d64297d4a2bf",
+        "rev": "c354146c469a82680a1b76cb0109df4f95e2547e",
         "type": "github"
       },
       "original": {
@@ -311,11 +311,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797189788,
-        "narHash": "sha256-Ui0cCwV+4ODaxH/TqHz9ETpIGXHEnuptfi4pywpFg18=",
-        "rev": "46595c707ecfa542a7367aafbefd42f851b1cac0",
+        "lastModified": 1797202938,
+        "narHash": "sha256-lGDF7qXTa+B1gUUnvs8yRLOLMvvh3MELtxpcUjTDBhU=",
+        "rev": "7260a80ee3802d4d49e391823617d1805d0ddffb",
         "type": "tarball",
-        "url": "https://git.thegeneralist01.com/api/v1/repos/thegeneralist01/movie-fetcher/archive/46595c707ecfa542a7367aafbefd42f851b1cac0.tar.gz"
+        "url": "https://git.thegeneralist01.com/api/v1/repos/thegeneralist01/movie-fetcher/archive/7260a80ee3802d4d49e391823617d1805d0ddffb.tar.gz"
       },
       "original": {
         "type": "tarball",
