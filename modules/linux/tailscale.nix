@@ -16,5 +16,4 @@
 
   # for SSH
   networking.firewall.allowedTCPPorts = [ 22 ];
-  networking.nameservers = [ "100.100.100.100" "8.8.8.8" "1.1.1.1" ];
 }

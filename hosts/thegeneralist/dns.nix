@@ -16,10 +16,29 @@ let
     ${lib.concatStringsSep "\n" (lib.map (sub: "${sub} IN A 100.108.125.63") subdomains)}
   '';
 
+  # *.ts.net is not publicly delegated: public resolvers NXDOMAIN it.
+  # Route tailnet names and 100.64/10 reverse lookups to MagicDNS only.
+  # Everything else goes over DoT: the Speedport hijacks plaintext :53.
   forwarderBlock = ''
+    shorthair-wall.ts.net:53 {
+      bind 100.108.125.63
+      forward . 100.100.100.100
+      cache
+      log
+      errors
+    }
+
+    100.in-addr.arpa:53 {
+      bind 100.108.125.63
+      forward . 100.100.100.100
+      cache
+      log
+      errors
+    }
+
     .:53 {
       bind 100.108.125.63
-      forward . 100.100.100.100 45.90.28.181 45.90.30.181
+      forward . tls://1.1.1.1#cloudflare-dns.com tls://8.8.8.8#dns.google
       cache
       log
       errors
