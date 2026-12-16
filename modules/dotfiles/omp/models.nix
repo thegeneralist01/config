@@ -1,11 +1,11 @@
 let
   modelRoles = {
     default = "openai-codex/gpt-6.1-sol:high";
-    smol = "google-antigravity/gemini-3.8-flash:medium";
+    smol = "antigravity-acp-provider/gemini-4-hydrogen:medium";
     slow = "anthropic/claude-opus-5-5:high";
     plan = "anthropic/claude-opus-5-5:high";
-    task = "google-antigravity/gemini-3.8-flash:medium";
-    commit = "google-antigravity/gemini-3.8-flash:minimal";
+    task = "antigravity-acp-provider/gemini-4-hydrogen:high";
+    commit = "antigravity-acp-provider/gemini-4-hydrogen:off";
     advisor = "openai-codex/gpt-5.5:xhigh";
     tiny = "openai-codex/gpt-5.4-mini:medium";
     web = "web/exa";
@@ -31,8 +31,7 @@ in
   modelPresets = {
     gemmysolopus = preset { };
     haikugemmyopus = preset {
-      smol = "anthropic/claude-haiku-4-5:medium";
-      default = "google-antigravity/gemini-3.8-flash";
+      smol = "antigravity-acp-provider/gemini-4-hydrogen";
     };
     aura = preset {
       default = "anthropic/claude-opus-5-5:high";
