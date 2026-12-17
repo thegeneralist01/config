@@ -46,16 +46,17 @@
     },
     "archivr": {
       "inputs": {
+        "crane": "crane",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1797529410,
-        "narHash": "sha256-syTJvia583nMzNB08kg7MXVApM2ImbHDHQ+EEh6ZHYg=",
+        "lastModified": 1797542904,
+        "narHash": "sha256-cIxXeqj6l2ZuI3FJ4mUXHkwf1cnS+TQv4/V1DbGLVJk=",
         "owner": "thegeneralist01",
         "repo": "archivr",
-        "rev": "c76762ec071fb9f0fe0f82d4e1c7c2b615b37d18",
+        "rev": "3c275a07ccb16cecc5d47d5de7a22c744a9cddbd",
         "type": "github"
       },
       "original": {
@@ -78,6 +79,21 @@
         "owner": "Homebrew",
         "ref": "5.0.3",
         "repo": "brew",
+        "type": "github"
+      }
+    },
+    "crane": {
+      "locked": {
+        "lastModified": 1797383977,
+        "narHash": "sha256-u1XjFo2JhkMnUTMTEdR1GiI5LOnFJf24fobt1D9U9OQ=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "d998cece3aa3e1b6bbb405f361af53b7e3682406",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
         "type": "github"
       }
     },
