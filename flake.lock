@@ -52,11 +52,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797600567,
-        "narHash": "sha256-t9S6SCGf0JJbNq+otHBXJx9pr21i5hjWQYOQ+oSq/mM=",
+        "lastModified": 1797629256,
+        "narHash": "sha256-i5sNRK/+vOOP0EeEU56DXHmjtZVaKVVhhnDBdRno6eM=",
         "owner": "thegeneralist01",
         "repo": "archivr",
-        "rev": "c4bf07f9f32bf4556fdda13dc9fc713b07fb7a5a",
+        "rev": "36e670a7840b13cd46dd7f9cb7070c60f67d011f",
         "type": "github"
       },
       "original": {
