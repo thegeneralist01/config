@@ -21,6 +21,8 @@ let
   openHeliumTodoist = "open -na Helium.app --args https://app.todoist.com/app/today";
   openHeliumDiscord = "open -na Helium.app --args https://discord.com/channels/@me";
   openHeliumGmail = "open -na Helium.app --args https://gmail.com/";
+  openHeliumOpencode = "open -na Helium.app --args https://opencode.ai/console/org_01M5QSAP8HZR8G50EER2QFQCXD/home";
+  openHeliumOpencodeGo = "open -na Helium.app --args https://opencode.ai/console/org_01M5QSAP8HZR8G50EER2QFQCXD/go";
 
   numbers = [
     "1"
@@ -856,6 +858,44 @@ let
             to = [
               {
                 shell_command = openHeliumGmail;
+              }
+            ];
+            type = "basic";
+          }
+        ];
+      }
+      {
+        description = "Hyper+O opens OpenCode console";
+        manipulators = [
+          {
+            from = {
+              key_code = "o";
+              modifiers = {
+                mandatory = hyperModifiers;
+              };
+            };
+            to = [
+              {
+                shell_command = openHeliumOpencode;
+              }
+            ];
+            type = "basic";
+          }
+        ];
+      }
+      {
+        description = "Shift+Hyper+O opens OpenCode console Go";
+        manipulators = [
+          {
+            from = {
+              key_code = "o";
+              modifiers = {
+                mandatory = hyperModifiers ++ [ "left_shift" ];
+              };
+            };
+            to = [
+              {
+                shell_command = openHeliumOpencodeGo;
               }
             ];
             type = "basic";
