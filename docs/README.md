@@ -170,15 +170,57 @@ Located in `modules/common/`, these are loaded on all systems:
 
 ### OMP model routing
 
-`modules/dotfiles/omp/models.nix` declares OMP's model roles, per-agent model
-overrides, and saved presets. `modules/common/omp.nix` applies them during Home
-Manager activation, alongside the custom agent definitions and prompts.
+`modules/dotfiles/omp/models.nix` declares OMP's providers, model roles, per-agent
+model overrides, and saved presets. `modules/common/omp.nix` applies them during
+Home Manager activation, alongside the custom agent definitions and prompts.
 
 The activation replaces `modelRoles`, `task.agentModelOverrides`, and
 `modelPresets` in `~/.omp/agent/config.yml`. Other settings, including other
 `task` options, are preserved. The file remains writable: changes saved through
 OMP work immediately, but the next rebuild restores these three repo-owned
 sections. Edit `models.nix` to make routing changes permanent across rebuilds.
+
+Providers are merged into `~/.omp/agent/models.yml` (or an existing
+`models.yaml`), preserving unrelated providers. This file also remains writable;
+activation replaces a store symlink with a regular file before merging.
+
+The Midwit gateway is available as `midwit/qwen4`; model discovery adds other
+models advertised by the gateway. Store its API key using
+`agenix -e modules/dotfiles/omp/midwit-api-key.age`, then rebuild the system.
+Agenix decrypts it to `/run/agenix/omp-midwit-api-key`, readable only by
+`thegeneralist`. OMP reads the key at request time, including in GUI launches;
+plaintext credentials never enter the repo or Nix store. Select it with
+`omp --model midwit/qwen4` or `/model midwit/qwen4`.
+
+Fireworks models use the custom `fireworks-avail` provider, which contains the
+serverless chat models available to this account and disables the stale built-in
+`fireworks` catalog. Select a model with the `(avail)` suffix, for example:
+
+```sh
+omp --model fireworks-avail/deepseek-v4.1-flash-1214
+```
+
+The faster `deepseek-v4.1-flash-1214-ultrafast` variant routes through
+Fireworks' ultrafast router and costs 2.5x standard pricing. Store the API key
+using `agenix -e modules/dotfiles/omp/fireworks-api-key.age`, then rebuild the
+system. Like the Midwit key, agenix decrypts it at
+`/run/agenix/omp-fireworks-api-key` and keeps plaintext credentials out of the
+repo and Nix store. The model definitions live in
+`modules/dotfiles/omp/fireworks-models.nix`.
+
+Surplus Intelligence models use the custom `surplus` provider at
+`https://api.surplusintelligence.ai/v1`, with `(Surplus)` entries in the model
+picker. Store the API key with
+`agenix -e modules/dotfiles/omp/surplus-api-key.age`, then rebuild the system.
+Like the other gateway keys, agenix decrypts it at
+`/run/agenix/omp-surplus-api-key` and keeps plaintext credentials out of the
+repo and Nix store. Model definitions live in
+`modules/dotfiles/omp/surplus-models.nix`; Surplus selects the cheapest healthy
+seller unless the key or request sets a minimum-discount floor. Available
+entries include `surplus/glm-5.3`, `surplus/glm-5.3-flash`, and
+`surplus/deepseek-v4.1-flash-1214`. `surplus/jev-1.14` is a judge-kind model
+using OMP's `openrouter-decisions` adapter and is assigned to `modelRoles.judge`
+for judgment work such as `omp find`, memory relevance, and prewalk decisions.
 
 The `gemmysolopus`, `haikugemmyopus`, and `aura` presets retain their different
 default/small models, while sharing Gemini Flash Medium for tasks and Opus 5.5

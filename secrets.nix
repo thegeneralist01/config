@@ -17,5 +17,9 @@ in
   "hosts/thegeneralist/movie-fetcher/env.age".publicKeys = [ thegeneralist ];
   "hosts/thegeneralist/movie-fetcher/netrc.age".publicKeys = [ thegeneralist ];
 
+  "modules/dotfiles/omp/midwit-api-key.age".publicKeys = [ thegeneralist ];
+  "modules/dotfiles/omp/fireworks-api-key.age".publicKeys = [ thegeneralist ];
+  "modules/dotfiles/omp/surplus-api-key.age".publicKeys = [ thegeneralist ];
+
   "modules/linux/tailscale-marshall.age".publicKeys = [ thegeneralist ];
 }
